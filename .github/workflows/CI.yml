@@ -1,0 +1,43 @@
+name: Python Calculator CI
+
+# 1. Trigger: Run this workflow on every 'push' (commit) to the 'main' branch
+on:
+  push:
+    branches:
+      - main
+      - master # Include master if that's your default branch
+
+# 2. Jobs
+jobs:
+  run_calculator_tests:
+    # 3. Specify the runner (using a GitHub-hosted runner for simplicity here)
+    runs-on: ubuntu-latest
+    
+    # If you want to use your self-hosted runner, change the line above to:
+    # runs-on: [self-hosted, linux] 
+
+    steps:
+      # Step 1: Check out the code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      
+      # Step 2: Set up Python environment
+      - name: Set up Python 3.x
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # Step 3: Run the Addition Test
+      - name: Test Addition
+        run: |
+          python calc.py add 5 3
+          
+      # Step 4: Run the Subtraction Test
+      - name: Test Subtraction
+        run: |
+          python calc.py sub 10 4
+
+      # Step 5: Run the Multiplication Test
+      - name: Test Multiplication
+        run: |
+          python calc.py mul 6 7
